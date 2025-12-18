@@ -1,0 +1,21 @@
+# SDN Data Center Network Simulation
+# Python dependencies
+
+# Web Dashboard
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Data Analysis & Visualization
+matplotlib>=3.7.0
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Networking (usually pre-installed with Mininet)
+# mininet  # Install via apt: sudo apt install mininet
+
+# Optional: For advanced analysis
+# scipy>=1.10.0
+# seaborn>=0.12.0
+
+# Testing
+# pytest>=7.0.0

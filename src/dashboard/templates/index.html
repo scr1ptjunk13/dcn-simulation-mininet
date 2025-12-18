@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDN Data Center Network Dashboard</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .header h1 {
+            font-size: 1.5em;
+            color: #00d4ff;
+        }
+
+        .header .status {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #00ff88;
+        }
+
+        .status-dot.warning { background: #ffaa00; }
+        .status-dot.error { background: #ff4444; }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 20px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Topology Visualization */
+        #topology-svg {
+            width: 100%;
+            height: 450px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .node-core { fill: #ff6b6b; }
+        .node-aggregation { fill: #4ecdc4; }
+        .node-edge { fill: #45b7d1; }
+        .node-host { fill: #96ceb4; }
+
+        .node text {
+            font-size: 10px;
+            fill: #fff;
+            text-anchor: middle;
+            pointer-events: none;
+        }
+
+        .link {
+            stroke: #555;
+            stroke-width: 2;
+        }
+
+        .link.active {
+            stroke: #00ff88;
+            stroke-width: 3;
+        }
+
+        .link.high-traffic {
+            stroke: #ffaa00;
+            stroke-width: 4;
+        }
+
+        /* Metrics Panel */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .metric-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+
+        .metric-label {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* Flow Table */
+        .flow-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85em;
+        }
+
+        .flow-table th,
+        .flow-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .flow-table th {
+            background: rgba(0, 0, 0, 0.3);
+            color: #00d4ff;
+        }
+
+        .flow-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Charts */
+        .chart-container {
+            height: 200px;
+            position: relative;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .switch-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .switch-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .switch-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .switch-name {
+            font-weight: 600;
+        }
+
+        .switch-flows {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85em;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* Mode Badge */
+        .mode-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .mode-badge.static {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+
+        .mode-badge.dynamic {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+        }
+
+        /* Refresh indicator */
+        .refresh-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .spinning {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🌐 SDN Data Center Network Dashboard</h1>
+        <div class="status">
+            <div class="status-item">
+                <span class="status-dot" id="network-status"></span>
+                <span id="network-status-text">Checking...</span>
+            </div>
+            <div class="mode-badge" id="mode-badge">Loading...</div>
+            <div class="refresh-indicator">
+                <span id="refresh-icon">🔄</span>
+                <span id="last-update">--</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-panel">
+            <!-- Topology Card -->
+            <div class="card">
+                <div class="card-header">
+                    <span>Network Topology (FatTree k=4)</span>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ff6b6b;"></div>
+                            <span>Core</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4ecdc4;"></div>
+                            <span>Aggregation</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #45b7d1;"></div>
+                            <span>Edge</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #96ceb4;"></div>
+                            <span>Host</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <svg id="topology-svg"></svg>
+                </div>
+            </div>
+
+            <!-- Metrics Cards -->
+            <div class="card">
+                <div class="card-header">Real-Time Metrics</div>
+                <div class="card-body">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value" id="metric-switches">20</div>
+                            <div class="metric-label">Active Switches</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="metric-flows">0</div>
+                            <div class="metric-label">Total Flows</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="metric-packets">0</div>
+                            <div class="metric-label">Total Packets</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="metric-bytes">0</div>
+                            <div class="metric-label">Total Bytes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic Chart -->
+            <div class="card">
+                <div class="card-header">Traffic Over Time</div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="traffic-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Switch List -->
+            <div class="card">
+                <div class="card-header">Switches</div>
+                <div class="card-body switch-list" id="switch-list">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Selected Switch Info -->
+            <div class="card" id="switch-detail-card" style="display: none;">
+                <div class="card-header">
+                    <span id="selected-switch-name">Switch Details</span>
+                </div>
+                <div class="card-body">
+                    <div id="switch-detail-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Switch Detail Modal -->
+    <div class="modal" id="switch-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Switch Details</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div id="modal-body">
+                <table class="flow-table">
+                    <thead>
+                        <tr>
+                            <th>Priority</th>
+                            <th>Packets</th>
+                            <th>Bytes</th>
+                            <th>Rule</th>
+                        </tr>
+                    </thead>
+                    <tbody id="flow-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const API_BASE = '';
+        const REFRESH_INTERVAL = 2000;  // 2 seconds
+
+        // State
+        let topology = null;
+        let trafficHistory = [];
+        let trafficChart = null;
+        let selectedSwitch = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initTopology();
+            initTrafficChart();
+            updateAll();
+            setInterval(updateAll, REFRESH_INTERVAL);
+        });
+
+        // Update all data
+        async function updateAll() {
+            document.getElementById('refresh-icon').classList.add('spinning');
+            
+            try {
+                await Promise.all([
+                    updateMode(),
+                    updateHealth(),
+                    updateMetrics(),
+                    updateTopology()
+                ]);
+                
+                document.getElementById('last-update').textContent = 
+                    new Date().toLocaleTimeString();
+            } catch (error) {
+                console.error('Update error:', error);
+            }
+            
+            document.getElementById('refresh-icon').classList.remove('spinning');
+        }
+
+        // Update network mode
+        async function updateMode() {
+            try {
+                const response = await fetch(`${API_BASE}/api/mode`);
+                const data = await response.json();
+                
+                const badge = document.getElementById('mode-badge');
+                badge.textContent = data.mode.toUpperCase();
+                badge.className = `mode-badge ${data.mode}`;
+            } catch (error) {
+                console.error('Mode error:', error);
+            }
+        }
+
+        // Update health status
+        async function updateHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/api/health`);
+                const data = await response.json();
+                
+                const dot = document.getElementById('network-status');
+                const text = document.getElementById('network-status-text');
+                
+                if (data.status === 'healthy') {
+                    dot.className = 'status-dot';
+                    text.textContent = `${data.switches_up}/20 Switches Up`;
+                } else {
+                    dot.className = 'status-dot warning';
+                    text.textContent = `${data.switches_down} Switches Down`;
+                }
+            } catch (error) {
+                document.getElementById('network-status').className = 'status-dot error';
+                document.getElementById('network-status-text').textContent = 'Connection Error';
+            }
+        }
+
+        // Update metrics
+        async function updateMetrics() {
+            try {
+                const response = await fetch(`${API_BASE}/api/metrics`);
+                const data = await response.json();
+                
+                document.getElementById('metric-switches').textContent = 
+                    Object.keys(data.switches).length;
+                document.getElementById('metric-flows').textContent = 
+                    data.total_flows;
+                document.getElementById('metric-packets').textContent = 
+                    formatNumber(data.total_packets);
+                document.getElementById('metric-bytes').textContent = 
+                    formatBytes(data.total_bytes);
+                
+                // Update switch list
+                updateSwitchList(data.switches);
+                
+                // Update traffic chart
+                trafficHistory.push({
+                    time: new Date(),
+                    packets: data.total_packets,
+                    bytes: data.total_bytes
+                });
+                
+                if (trafficHistory.length > 30) {
+                    trafficHistory.shift();
+                }
+                
+                updateTrafficChart();
+            } catch (error) {
+                console.error('Metrics error:', error);
+            }
+        }
+
+        // Update switch list
+        function updateSwitchList(switches) {
+            const container = document.getElementById('switch-list');
+            container.innerHTML = '';
+            
+            // Sort switches: core, agg, edge
+            const sortedSwitches = Object.entries(switches).sort((a, b) => {
+                const numA = parseInt(a[0].replace('s', ''));
+                const numB = parseInt(b[0].replace('s', ''));
+                return numA - numB;
+            });
+            
+            for (const [name, stats] of sortedSwitches) {
+                const item = document.createElement('div');
+                item.className = 'switch-item';
+                item.onclick = () => showSwitchDetail(name);
+                
+                let type = 'edge';
+                const num = parseInt(name.replace('s', ''));
+                if (num >= 17) type = 'core';
+                else if (num >= 9) type = 'aggregation';
+                
+                item.innerHTML = `
+                    <span class="switch-name">
+                        <span style="color: ${getTypeColor(type)}">●</span> ${name.toUpperCase()}
+                    </span>
+                    <span class="switch-flows">${stats.flows} flows</span>
+                `;
+                
+                container.appendChild(item);
+            }
+        }
+
+        // Show switch detail
+        async function showSwitchDetail(switchName) {
+            selectedSwitch = switchName;
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/switch/${switchName}`);
+                const data = await response.json();
+                
+                document.getElementById('modal-title').textContent = 
+                    `${switchName.toUpperCase()} - Flow Table`;
+                
+                const tbody = document.getElementById('flow-table-body');
+                tbody.innerHTML = '';
+                
+                for (const flow of data.flows) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${flow.priority || 0}</td>
+                        <td>${formatNumber(flow.packets || 0)}</td>
+                        <td>${formatBytes(flow.bytes || 0)}</td>
+                        <td style="font-size: 0.75em; max-width: 300px; overflow: hidden; text-overflow: ellipsis;">
+                            ${flow.raw || '-'}
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+                
+                document.getElementById('switch-modal').classList.add('active');
+            } catch (error) {
+                console.error('Switch detail error:', error);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('switch-modal').classList.remove('active');
+        }
+
+        // Initialize topology visualization
+        async function initTopology() {
+            try {
+                const response = await fetch(`${API_BASE}/api/topology`);
+                topology = await response.json();
+                drawTopology();
+            } catch (error) {
+                console.error('Topology error:', error);
+            }
+        }
+
+        async function updateTopology() {
+            if (!topology) {
+                await initTopology();
+            }
+        }
+
+        // Draw topology with D3.js
+        function drawTopology() {
+            if (!topology) return;
+            
+            const svg = d3.select('#topology-svg');
+            const width = svg.node().getBoundingClientRect().width;
+            const height = 450;
+            
+            svg.selectAll('*').remove();
+            
+            const g = svg.append('g');
+            
+            // Create node map for quick lookup
+            const nodeMap = new Map(topology.nodes.map(n => [n.id, n]));
+            
+            // Position nodes in a hierarchical layout
+            const layers = {
+                core: { y: 50, nodes: [] },
+                aggregation: { y: 150, nodes: [] },
+                edge: { y: 250, nodes: [] },
+                host: { y: 370, nodes: [] }
+            };
+            
+            topology.nodes.forEach(node => {
+                layers[node.type].nodes.push(node);
+            });
+            
+            // Calculate x positions
+            Object.values(layers).forEach(layer => {
+                const spacing = width / (layer.nodes.length + 1);
+                layer.nodes.forEach((node, i) => {
+                    node.x = spacing * (i + 1);
+                    node.y = layer.y;
+                });
+            });
+            
+            // Draw links
+            const links = g.selectAll('.link')
+                .data(topology.links)
+                .enter()
+                .append('line')
+                .attr('class', 'link')
+                .attr('x1', d => nodeMap.get(d.source)?.x || 0)
+                .attr('y1', d => nodeMap.get(d.source)?.y || 0)
+                .attr('x2', d => nodeMap.get(d.target)?.x || 0)
+                .attr('y2', d => nodeMap.get(d.target)?.y || 0);
+            
+            // Draw nodes
+            const nodeGroups = g.selectAll('.node')
+                .data(topology.nodes)
+                .enter()
+                .append('g')
+                .attr('class', 'node')
+                .attr('transform', d => `translate(${d.x}, ${d.y})`)
+                .style('cursor', 'pointer')
+                .on('click', (event, d) => {
+                    if (d.type !== 'host') {
+                        showSwitchDetail(d.id);
+                    }
+                });
+            
+            // Node circles
+            nodeGroups.append('circle')
+                .attr('r', d => d.type === 'host' ? 8 : 15)
+                .attr('class', d => `node-${d.type}`)
+                .attr('fill', d => getTypeColor(d.type));
+            
+            // Node labels
+            nodeGroups.append('text')
+                .attr('dy', d => d.type === 'host' ? 20 : 25)
+                .text(d => d.label);
+            
+            // Add zoom
+            const zoom = d3.zoom()
+                .scaleExtent([0.5, 3])
+                .on('zoom', (event) => {
+                    g.attr('transform', event.transform);
+                });
+            
+            svg.call(zoom);
+        }
+
+        // Initialize traffic chart
+        function initTrafficChart() {
+            const ctx = document.getElementById('traffic-chart').getContext('2d');
+            
+            trafficChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Packets',
+                        data: [],
+                        borderColor: '#00d4ff',
+                        backgroundColor: 'rgba(0, 212, 255, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            display: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#888'
+                            }
+                        },
+                        y: {
+                            display: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#888'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Update traffic chart
+        function updateTrafficChart() {
+            if (!trafficChart || trafficHistory.length === 0) return;
+            
+            trafficChart.data.labels = trafficHistory.map(d => 
+                d.time.toLocaleTimeString().slice(0, 5)
+            );
+            trafficChart.data.datasets[0].data = trafficHistory.map(d => d.packets);
+            trafficChart.update('none');
+        }
+
+        // Utility functions
+        function getTypeColor(type) {
+            const colors = {
+                core: '#ff6b6b',
+                aggregation: '#4ecdc4',
+                edge: '#45b7d1',
+                host: '#96ceb4'
+            };
+            return colors[type] || '#888';
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num.toString();
+        }
+
+        function formatBytes(bytes) {
+            if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(1) + ' GB';
+            if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+            if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return bytes + ' B';
+        }
+
+        // Close modal on outside click
+        document.getElementById('switch-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'switch-modal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
