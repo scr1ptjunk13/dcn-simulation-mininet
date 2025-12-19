@@ -3,1152 +3,768 @@
     "mode": "dynamic",
     "pattern": "random",
     "iteration": 1,
-    "timestamp": "2025-12-04T17:03:09.046046",
+    "timestamp": "2025-12-19T04:11:59.473645",
     "tests": [
       {
         "src": 1,
-        "dst": 2,
+        "dst": 11,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.061,
+        "avg_ms": 0.309,
+        "max_ms": 1.254,
+        "loss": 0.0
       },
       {
         "src": 2,
-        "dst": 3,
+        "dst": 9,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.056,
+        "avg_ms": 0.304,
+        "max_ms": 1.189,
+        "loss": 0.0
       },
       {
         "src": 3,
-        "dst": 6,
+        "dst": 14,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.044,
+        "avg_ms": 0.176,
+        "max_ms": 0.664,
+        "loss": 0.0
       },
       {
         "src": 4,
-        "dst": 10,
+        "dst": 6,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.049,
+        "avg_ms": 0.299,
+        "max_ms": 1.191,
+        "loss": 0.0
       },
       {
         "src": 5,
-        "dst": 11,
+        "dst": 12,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.052,
+        "avg_ms": 0.312,
+        "max_ms": 1.283,
+        "loss": 0.0
       },
       {
         "src": 6,
-        "dst": 15,
+        "dst": 13,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.058,
+        "avg_ms": 0.219,
+        "max_ms": 0.83,
+        "loss": 0.0
       },
       {
         "src": 7,
-        "dst": 2,
+        "dst": 16,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.054,
+        "avg_ms": 0.174,
+        "max_ms": 0.585,
+        "loss": 0.0
       },
       {
         "src": 8,
-        "dst": 9,
+        "dst": 15,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.051,
+        "avg_ms": 0.147,
+        "max_ms": 0.51,
+        "loss": 0.0
       },
       {
         "src": 9,
-        "dst": 15,
+        "dst": 1,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.048,
+        "avg_ms": 0.437,
+        "max_ms": 1.966,
+        "loss": 0.0
       },
       {
         "src": 10,
-        "dst": 15,
+        "dst": 6,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.046,
+        "avg_ms": 0.347,
+        "max_ms": 1.463,
+        "loss": 0.0
       },
       {
         "src": 11,
-        "dst": 4,
+        "dst": 13,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.071,
+        "avg_ms": 0.283,
+        "max_ms": 1.083,
+        "loss": 0.0
       },
       {
         "src": 12,
-        "dst": 6,
+        "dst": 10,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.027,
+        "avg_ms": 0.185,
+        "max_ms": 0.766,
+        "loss": 0.0
       },
       {
         "src": 13,
-        "dst": 16,
+        "dst": 9,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.063,
+        "avg_ms": 0.201,
+        "max_ms": 0.714,
+        "loss": 0.0
       },
       {
         "src": 14,
         "dst": 10,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.055,
+        "avg_ms": 0.167,
+        "max_ms": 0.576,
+        "loss": 0.0
       },
       {
         "src": 15,
-        "dst": 3,
+        "dst": 5,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.049,
+        "avg_ms": 0.233,
+        "max_ms": 0.936,
+        "loss": 0.0
       },
       {
         "src": 16,
-        "dst": 5,
+        "dst": 12,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.054,
+        "avg_ms": 0.382,
+        "max_ms": 1.627,
+        "loss": 0.0
       }
     ],
-    "cpu_before": 2.260000000000005,
-    "cpu_during": 1.9099999999999966,
-    "avg_latency": 0.0,
-    "min_latency": 0,
-    "max_latency": 0,
-    "avg_loss": 100.0
+    "cpu_before": 8.36,
+    "cpu_during": 7.450000000000003,
+    "avg_latency": 0.2609375,
+    "min_latency": 0.147,
+    "max_latency": 0.437,
+    "avg_loss": 0.0
   },
   {
     "mode": "dynamic",
     "pattern": "random",
     "iteration": 2,
-    "timestamp": "2025-12-04T17:05:08.032138",
+    "timestamp": "2025-12-19T04:13:16.528230",
     "tests": [
       {
         "src": 1,
-        "dst": 8,
+        "dst": 5,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.063,
+        "avg_ms": 0.209,
+        "max_ms": 0.777,
+        "loss": 0.0
       },
       {
         "src": 2,
-        "dst": 10,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 3,
-        "dst": 2,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 4,
-        "dst": 12,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 5,
-        "dst": 15,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 6,
-        "dst": 7,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 7,
-        "dst": 9,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 8,
-        "dst": 14,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 9,
-        "dst": 15,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 10,
-        "dst": 14,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 11,
-        "dst": 7,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 12,
-        "dst": 15,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 13,
-        "dst": 8,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 14,
-        "dst": 4,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 15,
-        "dst": 3,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 16,
-        "dst": 8,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      }
-    ],
-    "cpu_before": 1.8199999999999932,
-    "cpu_during": 2.930000000000007,
-    "avg_latency": 0.0,
-    "min_latency": 0,
-    "max_latency": 0,
-    "avg_loss": 100.0
-  },
-  {
-    "mode": "dynamic",
-    "pattern": "random",
-    "iteration": 3,
-    "timestamp": "2025-12-04T17:06:59.115156",
-    "tests": [
-      {
-        "src": 1,
-        "dst": 4,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 2,
-        "dst": 7,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 3,
-        "dst": 10,
-        "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 4,
         "dst": 6,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.051,
+        "avg_ms": 0.195,
+        "max_ms": 0.743,
+        "loss": 0.0
+      },
+      {
+        "src": 3,
+        "dst": 8,
+        "count": 5,
+        "min_ms": 0.068,
+        "avg_ms": 0.252,
+        "max_ms": 0.924,
+        "loss": 0.0
+      },
+      {
+        "src": 4,
+        "dst": 1,
+        "count": 5,
+        "min_ms": 0.053,
+        "avg_ms": 0.195,
+        "max_ms": 0.709,
+        "loss": 0.0
       },
       {
         "src": 5,
-        "dst": 3,
+        "dst": 13,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.059,
+        "avg_ms": 0.214,
+        "max_ms": 0.779,
+        "loss": 0.0
       },
       {
         "src": 6,
-        "dst": 3,
+        "dst": 13,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.059,
+        "avg_ms": 0.211,
+        "max_ms": 0.802,
+        "loss": 0.0
       },
       {
         "src": 7,
         "dst": 8,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.04,
+        "avg_ms": 0.151,
+        "max_ms": 0.583,
+        "loss": 0.0
       },
       {
         "src": 8,
-        "dst": 15,
+        "dst": 4,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.051,
+        "avg_ms": 0.222,
+        "max_ms": 0.819,
+        "loss": 0.0
       },
       {
         "src": 9,
-        "dst": 8,
+        "dst": 4,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.064,
+        "avg_ms": 0.21,
+        "max_ms": 0.78,
+        "loss": 0.0
       },
       {
         "src": 10,
-        "dst": 7,
+        "dst": 15,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.067,
+        "avg_ms": 0.299,
+        "max_ms": 1.172,
+        "loss": 0.0
       },
       {
         "src": 11,
-        "dst": 8,
+        "dst": 16,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.05,
+        "avg_ms": 0.292,
+        "max_ms": 0.978,
+        "loss": 0.0
       },
       {
         "src": 12,
         "dst": 13,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.044,
+        "avg_ms": 0.228,
+        "max_ms": 0.906,
+        "loss": 0.0
       },
       {
         "src": 13,
-        "dst": 4,
+        "dst": 14,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.041,
+        "avg_ms": 0.093,
+        "max_ms": 0.288,
+        "loss": 0.0
       },
       {
         "src": 14,
         "dst": 8,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.052,
+        "avg_ms": 0.363,
+        "max_ms": 1.497,
+        "loss": 0.0
       },
       {
         "src": 15,
-        "dst": 5,
+        "dst": 13,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.063,
+        "avg_ms": 0.282,
+        "max_ms": 0.919,
+        "loss": 0.0
       },
       {
         "src": 16,
-        "dst": 10,
+        "dst": 14,
         "count": 5,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.053,
+        "avg_ms": 0.207,
+        "max_ms": 0.775,
+        "loss": 0.0
       }
     ],
-    "cpu_before": 1.75,
-    "cpu_during": 2.569999999999993,
-    "avg_latency": 0.0,
-    "min_latency": 0,
-    "max_latency": 0,
-    "avg_loss": 100.0
+    "cpu_before": 9.819999999999993,
+    "cpu_during": 7.659999999999997,
+    "avg_latency": 0.22643749999999999,
+    "min_latency": 0.093,
+    "max_latency": 0.363,
+    "avg_loss": 0.0
   },
   {
     "mode": "dynamic",
     "pattern": "incast",
     "iteration": 1,
-    "timestamp": "2025-12-04T17:08:49.013150",
+    "timestamp": "2025-12-19T04:14:33.723762",
     "tests": [
       {
         "src": 2,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 30997.281847099053,
         "retransmits": 0
       },
       {
         "src": 3,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 35422.283244251616,
         "retransmits": 0
       },
       {
         "src": 4,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 35678.5529180429,
         "retransmits": 0
       },
       {
         "src": 5,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 33772.15060837751,
         "retransmits": 0
       },
       {
         "src": 6,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 34063.60607002786,
         "retransmits": 0
       },
       {
         "src": 7,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 34395.32630718412,
         "retransmits": 0
       },
       {
         "src": 8,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 32681.40690518494,
         "retransmits": 0
       },
       {
         "src": 9,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 32952.25558278962,
         "retransmits": 0
       }
     ],
-    "cpu_before": 1.5999999999999943,
-    "cpu_during": 3.1899999999999977,
-    "avg_throughput": 0.0,
-    "total_throughput": 0
+    "cpu_before": 11.400000000000006,
+    "cpu_during": 7.579999999999998,
+    "avg_throughput": 33745.357935369706,
+    "total_throughput": 269962.86348295765
   },
   {
     "mode": "dynamic",
     "pattern": "incast",
     "iteration": 2,
-    "timestamp": "2025-12-04T17:09:12.986764",
+    "timestamp": "2025-12-19T04:15:37.691296",
     "tests": [
       {
         "src": 2,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 28140.927655715008,
         "retransmits": 0
       },
       {
         "src": 3,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 37624.8517986417,
         "retransmits": 0
       },
       {
         "src": 4,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
-        "retransmits": 0
+        "throughput_mbps": 37521.7095294739,
+        "retransmits": 31
       },
       {
         "src": 5,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 33893.18860172607,
         "retransmits": 0
       },
       {
         "src": 6,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 34216.695602446394,
         "retransmits": 0
       },
       {
         "src": 7,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 33539.668423756164,
         "retransmits": 0
       },
       {
         "src": 8,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 34153.91712050694,
         "retransmits": 0
       },
       {
         "src": 9,
         "dst": 1,
         "duration": 5,
-        "throughput_mbps": 0,
+        "throughput_mbps": 33167.66944185903,
         "retransmits": 0
       }
     ],
-    "cpu_before": 1.4699999999999989,
-    "cpu_during": 1.6299999999999955,
-    "avg_throughput": 0.0,
-    "total_throughput": 0
-  },
-  {
-    "mode": "dynamic",
-    "pattern": "incast",
-    "iteration": 3,
-    "timestamp": "2025-12-04T17:09:37.106856",
-    "tests": [
-      {
-        "src": 2,
-        "dst": 1,
-        "duration": 5,
-        "throughput_mbps": 0,
-        "retransmits": 0
-      },
-      {
-        "src": 3,
-        "dst": 1,
-        "duration": 5,
-        "throughput_mbps": 0,
-        "retransmits": 0
-      },
-      {
-        "src": 4,
-        "dst": 1,
-        "duration": 5,
-        "throughput_mbps": 0,
-        "retransmits": 0
-      },
-      {
-        "src": 5,
-        "dst": 1,
-        "duration": 5,
-        "throughput_mbps": 0,
-        "retransmits": 0
-      },
-      {
-        "src": 6,
-        "dst": 1,
-        "duration": 5,
-        "throughput_mbps": 0,
-        "retransmits": 0
-      },
-      {
-        "src": 7,
-        "dst": 1,
-        "duration": 5,
-        "throughput_mbps": 0,
-        "retransmits": 0
-      },
-      {
-        "src": 8,
-        "dst": 1,
-        "duration": 5,
-        "throughput_mbps": 0,
-        "retransmits": 0
-      },
-      {
-        "src": 9,
-        "dst": 1,
-        "duration": 5,
-        "throughput_mbps": 0,
-        "retransmits": 0
-      }
-    ],
-    "cpu_before": 2.1299999999999955,
-    "cpu_during": 2.5999999999999943,
-    "avg_throughput": 0.0,
-    "total_throughput": 0
+    "cpu_before": 7.859999999999999,
+    "cpu_during": 7.269999999999996,
+    "avg_throughput": 34032.32852176565,
+    "total_throughput": 272258.6281741252
   },
   {
     "mode": "dynamic",
     "pattern": "all-to-all",
     "iteration": 1,
-    "timestamp": "2025-12-04T17:10:01.034534",
+    "timestamp": "2025-12-19T04:16:41.557737",
     "tests": [
       {
         "src": 1,
         "dst": 4,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.051,
+        "avg_ms": 0.369,
+        "max_ms": 1.0,
+        "loss": 0.0
       },
       {
         "src": 1,
         "dst": 8,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.051,
+        "avg_ms": 0.277,
+        "max_ms": 0.686,
+        "loss": 0.0
       },
       {
         "src": 1,
         "dst": 12,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.049,
+        "avg_ms": 0.332,
+        "max_ms": 0.896,
+        "loss": 0.0
       },
       {
         "src": 1,
         "dst": 16,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.067,
+        "avg_ms": 0.161,
+        "max_ms": 0.326,
+        "loss": 0.0
       },
       {
         "src": 5,
         "dst": 4,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.087,
+        "avg_ms": 0.263,
+        "max_ms": 0.608,
+        "loss": 0.0
       },
       {
         "src": 5,
         "dst": 8,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.075,
+        "avg_ms": 0.189,
+        "max_ms": 0.358,
+        "loss": 0.0
       },
       {
         "src": 5,
         "dst": 12,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.055,
+        "avg_ms": 0.328,
+        "max_ms": 0.828,
+        "loss": 0.0
       },
       {
         "src": 5,
         "dst": 16,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.063,
+        "avg_ms": 0.294,
+        "max_ms": 0.755,
+        "loss": 0.0
       },
       {
         "src": 9,
         "dst": 4,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.063,
+        "avg_ms": 0.257,
+        "max_ms": 0.626,
+        "loss": 0.0
       },
       {
         "src": 9,
         "dst": 8,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.067,
+        "avg_ms": 0.385,
+        "max_ms": 0.991,
+        "loss": 0.0
       },
       {
         "src": 9,
         "dst": 12,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.041,
+        "avg_ms": 0.363,
+        "max_ms": 0.968,
+        "loss": 0.0
       },
       {
         "src": 9,
         "dst": 16,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.067,
+        "avg_ms": 0.296,
+        "max_ms": 0.756,
+        "loss": 0.0
       },
       {
         "src": 13,
         "dst": 4,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.067,
+        "avg_ms": 0.334,
+        "max_ms": 0.833,
+        "loss": 0.0
       },
       {
         "src": 13,
         "dst": 8,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.064,
+        "avg_ms": 0.363,
+        "max_ms": 0.963,
+        "loss": 0.0
       },
       {
         "src": 13,
         "dst": 12,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.067,
+        "avg_ms": 0.276,
+        "max_ms": 0.686,
+        "loss": 0.0
       },
       {
         "src": 13,
         "dst": 16,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.043,
+        "avg_ms": 0.175,
+        "max_ms": 0.429,
+        "loss": 0.0
       }
     ],
-    "cpu_before": 2.8799999999999955,
-    "cpu_during": 1.4699999999999989,
-    "avg_latency": 0.0,
-    "min_latency": 0,
-    "max_latency": 0,
-    "avg_loss": 100.0
+    "cpu_before": 7.810000000000002,
+    "cpu_during": 9.400000000000006,
+    "avg_latency": 0.291375,
+    "min_latency": 0.161,
+    "max_latency": 0.385,
+    "avg_loss": 0.0
   },
   {
     "mode": "dynamic",
     "pattern": "all-to-all",
     "iteration": 2,
-    "timestamp": "2025-12-04T17:11:01.850912",
+    "timestamp": "2025-12-19T04:17:25.763007",
     "tests": [
       {
         "src": 1,
         "dst": 4,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.061,
+        "avg_ms": 0.234,
+        "max_ms": 0.567,
+        "loss": 0.0
       },
       {
         "src": 1,
         "dst": 8,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.071,
+        "avg_ms": 0.27,
+        "max_ms": 0.657,
+        "loss": 0.0
       },
       {
         "src": 1,
         "dst": 12,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.085,
+        "avg_ms": 0.207,
+        "max_ms": 0.394,
+        "loss": 0.0
       },
       {
         "src": 1,
         "dst": 16,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.07,
+        "avg_ms": 0.266,
+        "max_ms": 0.624,
+        "loss": 0.0
       },
       {
         "src": 5,
         "dst": 4,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.061,
+        "avg_ms": 0.372,
+        "max_ms": 0.994,
+        "loss": 0.0
       },
       {
         "src": 5,
         "dst": 8,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.041,
+        "avg_ms": 0.258,
+        "max_ms": 0.682,
+        "loss": 0.0
       },
       {
         "src": 5,
         "dst": 12,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.062,
+        "avg_ms": 0.32,
+        "max_ms": 0.832,
+        "loss": 0.0
       },
       {
         "src": 5,
         "dst": 16,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.047,
+        "avg_ms": 0.381,
+        "max_ms": 1.034,
+        "loss": 0.0
       },
       {
         "src": 9,
         "dst": 4,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.061,
+        "avg_ms": 0.274,
+        "max_ms": 0.7,
+        "loss": 0.0
       },
       {
         "src": 9,
         "dst": 8,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.058,
+        "avg_ms": 0.352,
+        "max_ms": 0.919,
+        "loss": 0.0
       },
       {
         "src": 9,
         "dst": 12,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.051,
+        "avg_ms": 0.262,
+        "max_ms": 0.499,
+        "loss": 0.0
       },
       {
         "src": 9,
         "dst": 16,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.051,
+        "avg_ms": 0.239,
+        "max_ms": 0.599,
+        "loss": 0.0
       },
       {
         "src": 13,
         "dst": 4,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.063,
+        "avg_ms": 0.321,
+        "max_ms": 0.837,
+        "loss": 0.0
       },
       {
         "src": 13,
         "dst": 8,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.071,
+        "avg_ms": 0.193,
+        "max_ms": 0.435,
+        "loss": 0.0
       },
       {
         "src": 13,
         "dst": 12,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.086,
+        "avg_ms": 0.279,
+        "max_ms": 0.651,
+        "loss": 0.0
       },
       {
         "src": 13,
         "dst": 16,
         "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
+        "min_ms": 0.059,
+        "avg_ms": 0.259,
+        "max_ms": 0.638,
+        "loss": 0.0
       }
     ],
-    "cpu_before": 2.0,
-    "cpu_during": 1.7800000000000011,
-    "avg_latency": 0.0,
-    "min_latency": 0,
-    "max_latency": 0,
-    "avg_loss": 100.0
-  },
-  {
-    "mode": "dynamic",
-    "pattern": "all-to-all",
-    "iteration": 3,
-    "timestamp": "2025-12-04T17:12:02.740731",
-    "tests": [
-      {
-        "src": 1,
-        "dst": 4,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 1,
-        "dst": 8,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 1,
-        "dst": 12,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 1,
-        "dst": 16,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 5,
-        "dst": 4,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 5,
-        "dst": 8,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 5,
-        "dst": 12,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 5,
-        "dst": 16,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 9,
-        "dst": 4,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 9,
-        "dst": 8,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 9,
-        "dst": 12,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 9,
-        "dst": 16,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 13,
-        "dst": 4,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 13,
-        "dst": 8,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 13,
-        "dst": 12,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      },
-      {
-        "src": 13,
-        "dst": 16,
-        "count": 3,
-        "min_ms": 0,
-        "avg_ms": 0,
-        "max_ms": 0,
-        "loss": 100.0
-      }
-    ],
-    "cpu_before": 2.319999999999993,
-    "cpu_during": 1.7199999999999989,
-    "avg_latency": 0.0,
-    "min_latency": 0,
-    "max_latency": 0,
-    "avg_loss": 100.0
+    "cpu_before": 7.980000000000004,
+    "cpu_during": 7.510000000000005,
+    "avg_latency": 0.2804375,
+    "min_latency": 0.193,
+    "max_latency": 0.381,
+    "avg_loss": 0.0
   }
 ]

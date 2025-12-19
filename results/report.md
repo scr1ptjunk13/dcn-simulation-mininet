@@ -1,8 +1,8 @@
 # Experiment Results Report
 
-Generated: 2025-12-04T17:13:03.467918
+Generated: 2025-12-19T04:18:10.162334
 
-Total experiments: 9
+Total experiments: 6
 
 ## STATIC Mode
 
@@ -10,15 +10,18 @@ Total experiments: 9
 
 ### Random Pattern
 
-- **Average Packet Loss:** 100.00%
-- **Average CPU Usage:** 2.5%
+- **Average Latency:** 0.244 ms
+- **Average Packet Loss:** 0.00%
+- **Average CPU Usage:** 7.6%
 
 ### Incast Pattern
 
-- **Average CPU Usage:** 2.5%
+- **Average Throughput:** 33888.84 Mbps
+- **Average CPU Usage:** 7.4%
 
 ### All-To-All Pattern
 
-- **Average Packet Loss:** 100.00%
-- **Average CPU Usage:** 1.7%
+- **Average Latency:** 0.286 ms
+- **Average Packet Loss:** 0.00%
+- **Average CPU Usage:** 8.5%
 

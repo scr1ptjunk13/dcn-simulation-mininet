@@ -58,7 +58,9 @@ class ExperimentRunner:
         # Add switches (20 total: 8 edge, 8 agg, 4 core)
         # Use failMode='standalone' for static mode so switches work without controller
         switches = {}
-        switch_opts = {'failMode': 'standalone'} if mode == 'static' else {}
+        # Use 'secure' failMode for static - drops all traffic until flows installed
+        # This prevents broadcast storms in loop topologies
+        switch_opts = {'failMode': 'secure'} if mode == 'static' else {}
         for i in range(1, 21):
             switches[i] = net.addSwitch(f's{i}', cls=OVSKernelSwitch, **switch_opts)
         
@@ -100,35 +102,70 @@ class ExperimentRunner:
         return net
     
     def install_static_flows(self):
-        """Install static flow rules"""
+        """Install static flow rules (loop-safe)"""
         info('*** Installing static flow rules\n')
         
-        # Use existing flowSetup.sh if available
-        script_path = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
-            'flowSetup.sh'
-        )
+        # Edge switches (s1-s8): handle local hosts and uplink to aggregation
+        for pod in range(4):
+            for edge in range(2):
+                sw_id = pod * 2 + edge + 1
+                sw = f's{sw_id}'
+                local_subnet = f'10.{pod}.{edge}.'
+                
+                # ARP: local destinations to local hosts, non-local to uplink
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=110,arp,in_port=1,arp_tpa={local_subnet}0/24,actions=output:2'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=110,arp,in_port=2,arp_tpa={local_subnet}0/24,actions=output:1'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,arp,in_port=1,actions=output:3'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,arp,in_port=2,actions=output:3'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,arp,in_port=3,actions=output:1,output:2'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,arp,in_port=4,actions=output:1,output:2'.split(), check=False)
+                
+                # IP: route to local hosts
+                for h in range(2):
+                    ip = f'10.{pod}.{edge}.{h + 2}'
+                    port = h + 1
+                    subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,ip,nw_dst={ip},actions=output:{port}'.split(), check=False)
+                # IP: same-pod traffic via aggregation
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=50,ip,nw_dst=10.{pod}.0.0/16,actions=output:3'.split(), check=False)
+                # IP: inter-pod traffic via aggregation
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=10,ip,actions=output:3'.split(), check=False)
         
-        if os.path.exists(script_path):
-            subprocess.run(['bash', script_path], check=False)
-        else:
-            # Basic flow installation
-            for pod in range(4):
+        # Aggregation switches (s9-s16): route to edge or core
+        for pod in range(4):
+            for agg in range(2):
+                sw_id = 8 + pod * 2 + agg + 1
+                sw = f's{sw_id}'
+                pod_prefix = f'10.{pod}.'
+                
+                # ARP: local pod to edge, non-local to core
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=110,arp,in_port=1,arp_tpa={pod_prefix}0.0/16,actions=output:2'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=110,arp,in_port=2,arp_tpa={pod_prefix}0.0/16,actions=output:1'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,arp,in_port=1,actions=output:3'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,arp,in_port=2,actions=output:3'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,arp,in_port=3,actions=output:1,output:2'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,arp,in_port=4,actions=output:1,output:2'.split(), check=False)
+                
+                # IP: route to edge switches for local pod
                 for edge in range(2):
-                    sw = f's{pod * 2 + edge + 1}'
-                    # ARP flooding
-                    subprocess.run(
-                        f'ovs-ofctl add-flow {sw} arp,actions=flood'.split(),
-                        check=False
-                    )
-                    # IP forwarding to hosts
-                    for h in range(2):
-                        ip = f'10.{pod}.{edge}.{h + 2}'
-                        port = h + 1
-                        subprocess.run(
-                            f'ovs-ofctl add-flow {sw} ip,nw_dst={ip},actions=output:{port}'.split(),
-                            check=False
-                        )
+                    subnet = f'10.{pod}.{edge}.0/24'
+                    subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,ip,nw_dst={subnet},actions=output:{edge+1}'.split(), check=False)
+                # IP: inter-pod traffic to core
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=10,ip,actions=output:3'.split(), check=False)
+        
+        # Core switches (s17-s20): route to destination pod
+        for core in range(4):
+            sw_id = 16 + core + 1
+            sw = f's{sw_id}'
+            
+            # ARP and IP: route to destination pod
+            for pod in range(4):
+                port = pod + 1
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,arp,arp_tpa=10.{pod}.0.0/16,actions=output:{port}'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow {sw} priority=100,ip,nw_dst=10.{pod}.0.0/16,actions=output:{port}'.split(), check=False)
+        
+        # Drop rule for unmatched traffic on all switches
+        for i in range(1, 21):
+            subprocess.run(f'ovs-ofctl add-flow s{i} priority=0,actions=drop'.split(), check=False)
     
     def measure_cpu(self, duration: int = 5) -> float:
         """Measure CPU usage (with fallback if mpstat not available)"""

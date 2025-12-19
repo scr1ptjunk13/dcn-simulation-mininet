@@ -84,12 +84,7 @@ class FatTreeTopology:
             )
         else:
             info('*** Static mode: No controller (flow rules will be installed manually)\n')
-            # Add a dummy controller that won't be used
-            self.net.addController(
-                'c0',
-                controller=Controller,
-                port=6633
-            )
+            # No controller needed for static mode - switches use failMode='standalone'
         
         self._create_switches()
         self._create_hosts()
@@ -101,11 +96,16 @@ class FatTreeTopology:
         """Create all switches in the FatTree"""
         info('*** Adding switches\n')
         
+        # Switch options for static mode:
+        # Use 'secure' failMode - drops all traffic by default (no NORMAL rule)
+        # This prevents broadcast storms in loop topologies during startup
+        sw_opts = {'failMode': 'secure'} if self.mode == 'static' else {}
+        
         # Edge switches: s1-s8 (2 per pod)
         for pod in range(NUM_PODS):
             for sw in range(NUM_EDGE_PER_POD):
                 sw_id = pod * NUM_EDGE_PER_POD + sw + 1
-                switch = self.net.addSwitch(f's{sw_id}', cls=OVSKernelSwitch)
+                switch = self.net.addSwitch(f's{sw_id}', cls=OVSKernelSwitch, **sw_opts)
                 self.edge_switches[sw_id] = switch
                 info(f'    Edge switch s{sw_id} (Pod {pod})\n')
         
@@ -113,14 +113,14 @@ class FatTreeTopology:
         for pod in range(NUM_PODS):
             for sw in range(NUM_AGG_PER_POD):
                 sw_id = TOTAL_EDGE + pod * NUM_AGG_PER_POD + sw + 1
-                switch = self.net.addSwitch(f's{sw_id}', cls=OVSKernelSwitch)
+                switch = self.net.addSwitch(f's{sw_id}', cls=OVSKernelSwitch, **sw_opts)
                 self.agg_switches[sw_id] = switch
                 info(f'    Aggregation switch s{sw_id} (Pod {pod})\n')
         
         # Core switches: s17-s20
         for sw in range(NUM_CORE):
             sw_id = TOTAL_EDGE + TOTAL_AGG + sw + 1
-            switch = self.net.addSwitch(f's{sw_id}', cls=OVSKernelSwitch)
+            switch = self.net.addSwitch(f's{sw_id}', cls=OVSKernelSwitch, **sw_opts)
             self.core_switches[sw_id] = switch
             info(f'    Core switch s{sw_id}\n')
     
@@ -209,35 +209,59 @@ class FatTreeTopology:
         info('*** Static flow rules installed\n')
     
     def _install_arp_rules(self):
-        """Install ARP handling rules (flood within pod)"""
-        info('*** Installing ARP rules\n')
+        """Install ARP rules - flood only within edge switch to local hosts, not upward.
         
-        # For each edge switch, flood ARP to all ports
-        for sw_id in self.edge_switches:
-            num_ports = NUM_HOSTS_PER_EDGE + NUM_AGG_PER_POD
-            for in_port in range(1, num_ports + 1):
-                out_ports = [p for p in range(1, num_ports + 1) if p != in_port]
-                out_str = ','.join([f'output:{p}' for p in out_ports])
-                cmd = f'ovs-ofctl add-flow s{sw_id} arp,in_port={in_port},actions={out_str}'
-                subprocess.run(cmd.split(), check=False)
+        KEY INSIGHT: FatTree has loops. Using NORMAL or flooding ARP upward
+        causes broadcast storms. Instead, we:
+        1. Edge switches: flood ARP only to LOCAL HOSTS (ports 1-2), not to aggregation
+        2. Aggregation/Core: forward ARP based on destination subnet (like IP)
+        """
+        info('*** Installing ARP rules (loop-safe)\n')
         
-        # For aggregation switches
-        for sw_id in self.agg_switches:
-            num_ports = NUM_EDGE_PER_POD + NUM_CORE // NUM_AGG_PER_POD
-            for in_port in range(1, num_ports + 1):
-                out_ports = [p for p in range(1, num_ports + 1) if p != in_port]
-                out_str = ','.join([f'output:{p}' for p in out_ports])
-                cmd = f'ovs-ofctl add-flow s{sw_id} arp,in_port={in_port},actions={out_str}'
-                subprocess.run(cmd.split(), check=False)
+        # Edge switches: handle ARP carefully to avoid loops
+        for pod in range(NUM_PODS):
+            for edge in range(NUM_EDGE_PER_POD):
+                sw_id = pod * NUM_EDGE_PER_POD + edge + 1
+                local_subnet = f'10.{pod}.{edge}.'
+                
+                # ARP from host port 1 -> to local host on port 2, OR uplink if non-local
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=110,arp,in_port=1,arp_tpa={local_subnet}2,actions=output:2'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=110,arp,in_port=1,arp_tpa={local_subnet}3,actions=output:2'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=100,arp,in_port=1,actions=output:3'.split(), check=False)  # non-local -> uplink
+                
+                # ARP from host port 2 -> to local host on port 1, OR uplink if non-local
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=110,arp,in_port=2,arp_tpa={local_subnet}2,actions=output:1'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=110,arp,in_port=2,arp_tpa={local_subnet}3,actions=output:1'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=100,arp,in_port=2,actions=output:3'.split(), check=False)  # non-local -> uplink
+                
+                # ARP from aggregation (ports 3,4) -> to both local hosts
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=100,arp,in_port=3,actions=output:1,output:2'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=100,arp,in_port=4,actions=output:1,output:2'.split(), check=False)
         
-        # For core switches
+        # Aggregation switches: forward ARP based on destination pod
+        # Ports: 1,2 = edge switches, 3,4 = core switches
+        for pod in range(NUM_PODS):
+            for agg in range(NUM_AGG_PER_POD):
+                sw_id = TOTAL_EDGE + pod * NUM_AGG_PER_POD + agg + 1
+                pod_prefix = f'10.{pod}.'
+                
+                # ARP from edge for LOCAL pod -> forward to other edge
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=110,arp,in_port=1,arp_tpa={pod_prefix}0.0/16,actions=output:2'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=110,arp,in_port=2,arp_tpa={pod_prefix}0.0/16,actions=output:1'.split(), check=False)
+                # ARP from edge for NON-LOCAL pod -> forward to core
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=100,arp,in_port=1,actions=output:3'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=100,arp,in_port=2,actions=output:3'.split(), check=False)
+                # ARP from core -> forward to both edge switches
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=100,arp,in_port=3,actions=output:1,output:2'.split(), check=False)
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=100,arp,in_port=4,actions=output:1,output:2'.split(), check=False)
+        
+        # Core switches: route ARP to destination pod (not flood!)
+        # Port N connects to pod N-1's aggregation switch
         for sw_id in self.core_switches:
-            num_ports = NUM_PODS
-            for in_port in range(1, num_ports + 1):
-                out_ports = [p for p in range(1, num_ports + 1) if p != in_port]
-                out_str = ','.join([f'output:{p}' for p in out_ports])
-                cmd = f'ovs-ofctl add-flow s{sw_id} arp,in_port={in_port},actions={out_str}'
-                subprocess.run(cmd.split(), check=False)
+            for pod in range(NUM_PODS):
+                port = pod + 1
+                pod_prefix = f'10.{pod}.'
+                subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=100,arp,arp_tpa={pod_prefix}0.0/16,actions=output:{port}'.split(), check=False)
     
     def _install_ip_rules(self):
         """Install IP forwarding rules based on FatTree routing"""
@@ -293,22 +317,21 @@ class FatTreeTopology:
                 subnet = f'10.{pod}.0.0/16'
                 cmd = f'ovs-ofctl add-flow s{core_sw_id} priority=100,ip,nw_dst={subnet},actions=output:{port}'
                 subprocess.run(cmd.split(), check=False)
+        
+        # Add drop rule for unmatched traffic on all switches (prevents accidental flooding)
+        info('*** Installing drop rules for unmatched traffic\n')
+        all_switches = list(self.edge_switches.keys()) + list(self.agg_switches.keys()) + list(self.core_switches.keys())
+        for sw_id in all_switches:
+            subprocess.run(f'ovs-ofctl add-flow s{sw_id} priority=0,actions=drop'.split(), check=False)
     
     def start(self):
-        """Build and start the network"""
-        info('*** Building network\n')
-        self.net.build()
+        """Build and start the network using Mininet's efficient batch startup"""
+        info('*** Starting network\n')
         
-        info('*** Starting controllers\n')
-        for controller in self.net.controllers:
-            controller.start()
+        # Use Mininet's built-in start() which handles batch switch startup efficiently
+        self.net.start()
         
-        info('*** Starting switches\n')
-        c0 = self.net.controllers[0]
-        for sw_id in list(self.edge_switches.keys()) + list(self.agg_switches.keys()) + list(self.core_switches.keys()):
-            self.net.get(f's{sw_id}').start([c0])
-        
-        # For static mode, install flow rules
+        # For static mode, install flow rules after network is up
         if self.mode == 'static':
             self.install_static_flows()
         
@@ -418,6 +441,8 @@ def main():
                         help='Link bandwidth in Mbps (default: 100)')
     parser.add_argument('--delay', default='1ms',
                         help='Link delay (default: 1ms)')
+    parser.add_argument('--no-tc', action='store_true',
+                        help='Disable traffic control (avoids kernel warnings)')
     parser.add_argument('--test', action='store_true',
                         help='Run pingall test and exit')
     
@@ -430,12 +455,16 @@ def main():
     setLogLevel('info')
     
     # Create and start topology
+    # Disable TC by default for static mode to avoid kernel warnings
+    use_tc = not args.no_tc and args.mode == 'dynamic'
+    
     topo = FatTreeTopology(
         mode=args.mode,
         controller_ip=controller_ip,
         controller_port=controller_port,
         link_bw=args.bw,
-        link_delay=args.delay
+        link_delay=args.delay,
+        use_tc=use_tc
     )
     
     try:
